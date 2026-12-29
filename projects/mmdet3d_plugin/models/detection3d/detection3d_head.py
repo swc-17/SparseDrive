@@ -131,7 +131,7 @@ class Sparse4DHead(BaseModule):
                 continue
             elif op != "refine":
                 for p in self.layers[i].parameters():
-                    if p.dim() > 1:
+                    if p.requires_grad and p.dim() > 1:
                         nn.init.xavier_uniform_(p)
         for m in self.modules():
             if hasattr(m, "init_weight"):
